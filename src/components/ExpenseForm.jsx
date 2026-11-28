@@ -30,13 +30,11 @@ export default function ExpenseForm({ onTambah }) {
         onChange={(e) => { setNama(e.target.value); setError(""); }}
       />
       <input
-        type="number"
-        min="0"
-        value={jumlah}
-        placeholder="Jumlah (Rp)"
-        onChange={(e) => { setJumlah(e.target.value); setError(""); }}
-      />
-      <select value={pilih} onChange={(e) => setPilih(e.target.value)}>
+  inputMode="numeric"
+  value={jumlah ? Number(jumlah).toLocaleString("id-ID") : ""}
+  placeholder="Jumlah (Rp)"
+  onChange={(e) => { setJumlah(e.target.value.replace(/\D/g, "")); setError(""); }}
+/>
         {NAMA_KAT.map((k) => (
           <option key={k} value={k}>
             {KAT[k].ikon} {k}
