@@ -1,0 +1,45 @@
+:root{--bg:#eef1f8;--card:#fff;--text:#161a2b;--muted:#6b7280;--line:#eceff5;--field:#dfe3ee;--accent:#4f46e5;--soft:#f5f6fb;--shadow:0 10px 30px rgba(40,50,110,.10);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1118;--card:#171b26;--text:#eef0f6;--muted:#97a0b3;--line:#232938;--field:#2c3345;--accent:#818cf8;--soft:#1e2332;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0e1118;--card:#171b26;--text:#eef0f6;--muted:#97a0b3;--line:#232938;--field:#2c3345;--accent:#818cf8;--soft:#1e2332;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px 16px 40px}
+.app{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hero{background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.hero .top{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;opacity:.9}
+.hero .pill{background:rgba(255,255,255,.2);padding:4px 12px;border-radius:999px;font-weight:500}
+.hero .total{font-size:2.1rem;font-weight:800;margin:10px 0 2px;letter-spacing:-.02em}
+.hero .sub{font-size:.85rem;opacity:.85}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.22);margin-top:18px}
+.bar span{transition:width .5s ease}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.75rem}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.card h2{font-size:1rem;font-weight:700;margin-bottom:12px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .full{grid-column:1/-1}
+.form input,.form select{width:100%;padding:12px 14px;border:1.5px solid var(--field);border-radius:12px;font:inherit;font-size:.95rem;background:var(--soft);color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s}
+.form input:focus,.form select:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.btn{grid-column:1/-1;padding:13px;border:none;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.err{grid-column:1/-1;color:#ef4444;font-size:.82rem;min-height:1rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--field);background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .15s}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.list{list-style:none}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);animation:masuk .3s ease}
+.list li:last-child{border-bottom:none}
+.ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nm{font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
+.meta{font-size:.78rem;color:var(--muted)}
+.meta b{color:var(--c);font-weight:700}
+.jml{font-weight:800;font-size:.95rem;white-space:nowrap}
+.x{flex:none;width:30px;height:30px;border:none;border-radius:50%;background:var(--soft);color:var(--muted);font-size:1.1rem;cursor:pointer;transition:all .15s}
+.x:hover{background:#ef4444;color:#fff}
+.kosong{text-align:center;padding:28px 10px;color:var(--muted)}
+.kosong .big{font-size:2.6rem;margin-bottom:6px}
+.kosong strong{display:block;color:var(--text);margin-bottom:2px}
+@keyframes masuk{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.list li{animation:none}.bar span{transition:none}}
