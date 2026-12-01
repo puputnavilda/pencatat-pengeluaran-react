@@ -1,27 +1,20 @@
-import { KAT, formatRupiah, formatTanggal } from "../utils";
+import { infoKategori, rupiah, tanggal } from "../utils";
 
 export default function ExpenseItem({ item, onHapus, onToggle }) {
-  const k = KAT[item.kategori];
+  const k = infoKategori(item.kategori);
   return (
-    <li className={item.lunas ? "lunas" : ""} style={{ "--c": k.warna }}>
-      <input
-        type="checkbox"
-        className="cek"
-        checked={!!item.lunas}
-        onChange={() => onToggle(item.id)}
-        aria-label={`Tandai ${item.nama} lunas`}
-      />
-      <div className="ico">{k.ikon}</div>
+    <li className={item.lunas ? "item lunas" : "item"}>
+      <input type="checkbox" checked={item.lunas} onChange={() => onToggle(item.id)} />
+      <span className="ikon" style={{ background: k.warna + "33" }}>{k.ikon}</span>
       <div className="info">
-        <span className="nm">{item.nama}</span>
-        <span className="meta">
-          <b>{item.kategori}</b> · {formatTanggal(item.id)}
-        </span>
+        <span className="nama">{item.nama}</span>
+        <small>{item.kategori} · {tanggal(item.tanggal)}</small>
       </div>
-      <span className="jml">{formatRupiah(item.jumlah)}</span>
-      <button className="x" aria-label={`Hapus ${item.nama}`} onClick={() => onHapus(item.id)}>
-        ×
-      </button>
+      <div className="kanan">
+        <strong>{rupiah(item.jumlah)}</strong>
+        <small className={item.lunas ? "hijau" : "merah"}>{item.lunas ? "Lunas" : "Belum lunas"}</small>
+      </div>
+      <button className="hapus" onClick={() => onHapus(item.id)} aria-label="Hapus">✕</button>
     </li>
   );
 }
