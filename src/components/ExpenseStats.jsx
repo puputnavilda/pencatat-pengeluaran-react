@@ -1,38 +1,38 @@
-import { KAT, NAMA_KAT, formatRupiah } from "../utils";
+import { KATEGORI, rupiah } from "../utils";
 
 export default function ExpenseStats({ items }) {
-  const total = items.reduce((sum, i) => sum + i.jumlah, 0);
-  const lunas = items.filter((i) => i.lunas).length;
-  const per = NAMA_KAT.map((k) => ({
-    k,
-    v: items.filter((i) => i.kategori === k).reduce((s, i) => s + i.jumlah, 0),
-  })).filter((x) => x.v > 0);
+  const jumlahkan = (arr) => arr.reduce((t, i) => t + i.jumlah, 0);
+  const total = jumlahkan(items);
+  const lunas = jumlahkan(items.filter((i) => i.lunas));
+  const rata = items.length ? Math.round(total / items.length) : 0;
+  const perKategori = KATEGORI.map((k) => ({
+    ...k,
+    nilai: jumlahkan(items.filter((i) => i.kategori === k.nama)),
+  })).filter((k) => k.nilai > 0);
 
   return (
-    <div className="hero">
-      <div className="top">
-        <span>Total pengeluaran</span>
-        <span className="pill">{items.length} transaksi · {lunas} lunas</span>
+    <section className="kartu stats">
+      <div className="angka">
+        <div><small>Total</small><strong>{rupiah(total)}</strong></div>
+        <div><small>Rata-rata</small><strong>{rupiah(rata)}</strong></div>
+        <div><small>Sudah lunas</small><strong className="hijau">{rupiah(lunas)}</strong></div>
+        <div><small>Belum lunas</small><strong className="merah">{rupiah(total - lunas)}</strong></div>
       </div>
-      <div className="total">{formatRupiah(total)}</div>
-      <div className="sub">
-        {items.length
-          ? `Rata-rata ${formatRupiah(total / items.length)} per transaksi`
-          : "Belum ada data. Mulai catat di bawah."}
-      </div>
+
+      <small>Proporsi per kategori ({items.length} transaksi)</small>
       <div className="bar">
-        {per.map((x) => (
-          <span key={x.k} style={{ width: `${(x.v / total) * 100}%`, background: KAT[x.k].warna }} />
+        {perKategori.map((k) => (
+          <span key={k.nama} title={k.nama} style={{ width: `${(k.nilai / total) * 100}%`, background: k.warna }} />
         ))}
       </div>
-      <div className="legend">
-        {per.map((x) => (
-          <span key={x.k} style={{ "--c": KAT[x.k].warna }}>
-            <i />
-            {x.k} {Math.round((x.v / total) * 100)}%
-          </span>
+      <ul className="legenda">
+        {perKategori.map((k) => (
+          <li key={k.nama}>
+            <i style={{ background: k.warna }} />
+            {k.nama} {Math.round((k.nilai / total) * 100)}%
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }
