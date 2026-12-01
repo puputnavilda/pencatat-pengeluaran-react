@@ -1,18 +1,26 @@
-export const KAT = {
-  Makanan: { ikon: "🍜", warna: "#f59e0b" },
-  Transport: { ikon: "🚌", warna: "#3b82f6" },
-  Belanja: { ikon: "🛍️", warna: "#a855f7" },
-  Hiburan: { ikon: "🎬", warna: "#ec4899" },
-  Lainnya: { ikon: "📦", warna: "#94a3b8" },
+export const KATEGORI = [
+  { nama: "Makanan", ikon: "🍜", warna: "#f59e0b" },
+  { nama: "Transport", ikon: "🚌", warna: "#3b82f6" },
+  { nama: "Belanja", ikon: "🛍️", warna: "#ec4899" },
+  { nama: "Tagihan", ikon: "💡", warna: "#8b5cf6" },
+  { nama: "Hiburan", ikon: "🎮", warna: "#10b981" },
+  { nama: "Lainnya", ikon: "📦", warna: "#6b7280" },
+];
+
+export const infoKategori = (nama) =>
+  KATEGORI.find((k) => k.nama === nama) || KATEGORI[KATEGORI.length - 1];
+
+export const rupiah = (n) => "Rp " + Number(n).toLocaleString("id-ID");
+
+export const tanggal = (iso) =>
+  iso
+    ? new Date(iso + "T00:00:00").toLocaleDateString("id-ID", {
+        day: "numeric", month: "short", year: "numeric",
+      })
+    : "-";
+
+export const hariIni = () => {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
 };
-export const NAMA_KAT = Object.keys(KAT);
-
-export const formatRupiah = (angka) =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(angka);
-
-export const formatTanggal = (ms) =>
-  new Date(ms).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
