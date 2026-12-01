@@ -1,49 +1,48 @@
 import { useState } from "react";
-import { KAT, NAMA_KAT } from "../utils";
+import { KATEGORI, hariIni } from "../utils";
 
 export default function ExpenseForm({ onTambah }) {
-  // State lokal: isi input form
+  // State lokal: isi kolom form hanya dibutuhkan di sini
   const [nama, setNama] = useState("");
   const [jumlah, setJumlah] = useState("");
-  const [pilih, setPilih] = useState(NAMA_KAT[0]);
+  const [pilih, setPilih] = useState("");
+  const [tgl, setTgl] = useState(hariIni());
   const [error, setError] = useState("");
 
   const submit = (e) => {
     e.preventDefault();
-    const nilai = Number(jumlah);
-    if (!nama.trim()) return setError("Isi nama pengeluaran dulu.");
-    if (!(nilai > 0)) return setError("Jumlah harus lebih dari 0.");
-
-    onTambah({ nama: nama.trim(), jumlah: nilai, kategori: pilih });
-    setNama("");
-    setJumlah("");
-    setError("");
+    if (!nama.trim()) return setError("Nama pengeluaran wajib diisi.");
+    if (!jumlah || Number(jumlah) <= 0) return setError("Jumlah harus lebih dari 0.");
+    if (!pilih) return setError("Pilih kategori terlebih dahulu.");
+    onTambah({ nama: nama.trim(), jumlah: Number(jumlah), kategori: pilih, tanggal: tgl || hariIni() });
+    setNama(""); setJumlah(""); setPilih(""); setTgl(hariIni()); setError("");
   };
 
   return (
-    <form className="card form" onSubmit={submit}>
-      <h2 className="full">Catat pengeluaran</h2>
+    <form className="kartu form" onSubmit={submit}>
+      <h2>Tambah Pengeluaran</h2>
       <input
-        className="full"
+        placeholder="Nama pengeluaran (mis. Makan siang)"
         value={nama}
-        placeholder="Beli apa hari ini?"
         onChange={(e) => { setNama(e.target.value); setError(""); }}
       />
       <input
         inputMode="numeric"
-        value={jumlah ? Number(jumlah).toLocaleString("id-ID") : ""}
         placeholder="Jumlah (Rp)"
+        value={jumlah ? Number(jumlah).toLocaleString("id-ID") : ""}
         onChange={(e) => { setJumlah(e.target.value.replace(/\D/g, "")); setError(""); }}
       />
-      <select value={pilih} onChange={(e) => setPilih(e.target.value)}>
-        {NAMA_KAT.map((k) => (
-          <option key={k} value={k}>
-            {KAT[k].ikon} {k}
-          </option>
-        ))}
-      </select>
-      <p className="err">{error}</p>
-      <button className="btn" type="submit">Tambah pengeluaran</button>
+      <div className="baris">
+        <select value={pilih} onChange={(e) => { setPilih(e.target.value); setError(""); }}>
+          <option value="">Pilih kategori</option>
+          {KATEGORI.map((k) => (
+            <option key={k.nama} value={k.nama}>{k.ikon} {k.nama}</option>
+          ))}
+        </select>
+        <input type="date" value={tgl} onChange={(e) => setTgl(e.target.value)} />
+      </div>
+      {error && <p className="error">⚠ {error}</p>}
+      <button type="submit" className="utama">+ Tambah</button>
     </form>
   );
 }
