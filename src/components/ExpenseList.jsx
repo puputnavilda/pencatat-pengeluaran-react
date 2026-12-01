@@ -2,15 +2,8 @@ import ExpenseItem from "./ExpenseItem";
 
 export default function ExpenseList({ items, onHapus, onToggle }) {
   if (items.length === 0) {
-    return (
-      <div className="kosong">
-        <div className="big">🧾</div>
-        <strong>Belum ada pengeluaran</strong>
-        Catat yang pertama lewat form di atas.
-      </div>
-    );
+    return <p className="kosong">Belum ada pengeluaran yang sesuai.</p>;
   }
-
   return (
     <ul className="list">
       {items.map((item) => (
