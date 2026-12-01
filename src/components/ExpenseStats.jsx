@@ -2,6 +2,7 @@ import { KAT, NAMA_KAT, formatRupiah } from "../utils";
 
 export default function ExpenseStats({ items }) {
   const total = items.reduce((sum, i) => sum + i.jumlah, 0);
+  const lunas = items.filter((i) => i.lunas).length;
   const per = NAMA_KAT.map((k) => ({
     k,
     v: items.filter((i) => i.kategori === k).reduce((s, i) => s + i.jumlah, 0),
@@ -11,7 +12,7 @@ export default function ExpenseStats({ items }) {
     <div className="hero">
       <div className="top">
         <span>Total pengeluaran</span>
-        <span className="pill">{items.length} transaksi</span>
+        <span className="pill">{items.length} transaksi · {lunas} lunas</span>
       </div>
       <div className="total">{formatRupiah(total)}</div>
       <div className="sub">
