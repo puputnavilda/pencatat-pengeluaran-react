@@ -25,6 +25,8 @@ export default function App() {
 
   const tambah = (data) => setItems([{ id: Date.now(), ...data }, ...items]);
   const hapus = (id) => setItems(items.filter((i) => i.id !== id));
+  const toggle = (id) =>
+    setItems(items.map((i) => (i.id === id ? { ...i, lunas: !i.lunas } : i)));
 
   const tampil =
     filter === "Semua" ? items : items.filter((i) => i.kategori === filter);
@@ -48,7 +50,7 @@ export default function App() {
             </button>
           ))}
         </div>
-        <ExpenseList items={tampil} onHapus={hapus} />
+        <ExpenseList items={tampil} onHapus={hapus} onToggle={toggle} />
       </div>
     </div>
   );
